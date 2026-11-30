@@ -106,5 +106,33 @@
     "Tipe Salesman": "SAC MT",
     "Vs Target": "1",
     "tgt": "70000000"
+  },
+  {
+    "Active": "1",
+    "Ada": "1",
+    "All": "1",
+    "Catatan": "Misal 234",
+    "Confirm": "1",
+    "Depo": "Depo Balikpapan",
+    "Dips": "1",
+    "HO": "1",
+    "Hub Baik": "1",
+    "Id Outlet": "",
+    "Id Salesman": "",
+    "Nama": "arif",
+    "Nama Outlet": "qwer",
+    "No": 10,
+    "POP": "1",
+    "Promo": "1",
+    "SL<2 menit": "1",
+    "Scan": "1",
+    "Start Selling": "",
+    "Stop Selling": "11/30/2026 8:25:09 AM",
+    "Tanggal": null,
+    "Tipe Coaching": "",
+    "Tipe Outlet": "Retail",
+    "Tipe Salesman": "",
+    "Vs Target": "1",
+    "tgt": "1234"
   }
 ]
