@@ -225,3 +225,22 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .person-indicators{grid-template-columns:1fr}
   .person-detail{padding:11px}
 }
+
+
+/* Outlet-level coaching notes */
+.outlet-notes-section{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+.outlet-notes-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
+.outlet-notes-heading h4{margin:0;color:var(--ink);font-size:11px;font-weight:800}
+.outlet-notes-heading>span{color:var(--muted);font-size:9px}
+.outlet-history-list{display:grid;gap:7px}
+.outlet-history-card{border:1px solid var(--line);border-radius:9px;background:#fbfcfe;overflow:hidden}
+.outlet-history-card>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none}
+.outlet-history-card>summary::-webkit-details-marker{display:none}
+.outlet-history-card>summary>div{display:grid;gap:3px;min-width:0}
+.outlet-history-card>summary strong{font-size:10px;color:var(--ink);overflow-wrap:anywhere}
+.outlet-history-card>summary small,.outlet-history-card>summary>span{font-size:9px;color:var(--muted)}
+.outlet-record-list{padding:0 10px 10px;display:grid;gap:8px}
+.outlet-record{padding:10px;border-radius:7px;background:#fff;border:1px solid #e8edf3}
+.outlet-record-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:9px;color:var(--muted)}
+.outlet-record-meta strong{color:var(--ink)}
+.outlet-record p{margin:8px 0 0;color:#46566d;font-size:10px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
