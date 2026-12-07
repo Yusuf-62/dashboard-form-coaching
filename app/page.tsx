@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
+import DataManagement from "./components/DataManagement";
 
 const DEPOTS = [
   "Depo Balikpapan",
@@ -597,14 +598,10 @@ export default function Home() {
             )}
           </section>
         ) : (
-          <section className="workspace-placeholder">
-            <div className="placeholder-icon">{activeTab === "data" ? "▤" : "▥"}</div>
-            <p className="section-overline">{activeTab === "data" ? "DATA COACHING" : "ANALYTICS"}</p>
-            <h2>{activeTab === "data" ? "Data Coaching" : "Dashboard Coaching"}</h2>
-            <p>{activeTab === "data" ? "Halaman pengelolaan data sedang disiapkan. Data hanya akan ditampilkan setelah akses admin diaktifkan." : "Ringkasan KPI, tren, dan analisis coaching akan ditampilkan setelah akses admin diaktifkan."}</p>
-            <div className="access-note"><strong>Akses admin aktif</strong><span>Autentikasi berhasil. Konten {activeTab === "data" ? "Data Coaching" : "Dashboard Coaching"} akan dilanjutkan pada tahap berikutnya.</span></div>
-            <button type="button" className="logout-button" onClick={handleLogout}>Keluar</button>
-          </section>
+          {activeTab === "data" ? <DataManagement supabase={getSupabaseClient()!} depots={DEPOTS} onLogout={handleLogout} /> : (
+            <section className="workspace-placeholder"><div className="placeholder-icon">▥</div><p className="section-overline">ANALYTICS</p><h2>Dashboard Coaching</h2><p>Dashboard KPI, tren, dan ringkasan akan dibangun setelah modul Data selesai.</p><button type="button" className="logout-button" onClick={handleLogout}>Keluar</button></section>
+          )}
+
         )}
 
         <footer className="footer">
