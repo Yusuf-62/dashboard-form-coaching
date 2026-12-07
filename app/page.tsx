@@ -223,7 +223,7 @@ export default function Home() {
     if (!client) { setLoginError("Koneksi database belum tersedia."); return; }
     setLoginBusy(true);
     try {
-      const { data, error } = await client.auth.signInWithPassword({ email: "admin@coaching.invalid", password: loginPassword });
+      const { data, error } = await client.auth.signInWithPassword({ email: "rh.kal@coaching.invalid", password: loginPassword });
       if (error || data.user?.id !== "610ff81f-7f23-4230-b9e1-834fd2162c35") {
         await client.auth.signOut(); setLoginError("ID atau password tidak valid."); return;
       }
