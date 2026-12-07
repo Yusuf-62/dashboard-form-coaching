@@ -141,3 +141,16 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .section-number { flex-basis: 34px; width: 34px; height: 34px; }
   .indicator-row { padding-inline: 10px; }
 }
+
+
+.main-nav { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; padding: 10px clamp(13px, 3vw, 24px); border-bottom: 1px solid var(--line); background: #ffffffed; backdrop-filter: blur(12px); }
+.nav-item { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 43px; border: 1px solid transparent; border-radius: 11px; color: #728198; background: transparent; font-size: 11px; font-weight: 800; cursor: pointer; }
+.nav-item > span { font-size: 15px; }
+.nav-item.active { border-color: #d8e7fa; color: #185ba8; background: #edf5ff; }
+.workspace-placeholder { display: grid; justify-items: center; min-height: 420px; align-content: center; padding: 36px 20px; border: 1px solid var(--line); border-radius: 20px; background: white; text-align: center; box-shadow: 0 7px 22px #1c3f6d08; }
+.placeholder-icon { display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: 18px; border-radius: 18px; color: #1c65bd; background: #edf5ff; font-size: 26px; }
+.workspace-placeholder h2 { margin: 5px 0 8px; font: 800 21px Manrope, sans-serif; color: var(--ink); }
+.workspace-placeholder > p:not(.section-overline) { max-width: 430px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.access-note { display: grid; gap: 5px; width: min(100%, 450px); margin-top: 22px; padding: 14px 16px; border: 1px solid #f1dfbb; border-radius: 12px; color: #73531c; background: #fffaf0; text-align: left; }
+.access-note strong { font-size: 11px; }
+.access-note span { color: #8b7246; font-size: 10px; line-height: 1.6; }
