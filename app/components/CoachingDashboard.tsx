@@ -16,6 +16,7 @@ type Person = {
   total_score: number;
   grade: "A" | "B" | "C";
   indicators: PersonIndicator[];
+  outlets: OutletHistory[];
 };
 type OutletRecord = {
   id: string;
@@ -196,6 +197,40 @@ export default function CoachingDashboard({
                         </div>
                       ))}
                     </div>
+                    <section className="outlet-notes-section" aria-label={`Catatan per outlet ${person.person_name}`}>
+                      <div className="outlet-notes-heading">
+                        <h4>Catatan per Outlet</h4>
+                        <span>{count(person.outlets?.length || 0)} outlet · {count(person.visits)} kunjungan</span>
+                      </div>
+                      {person.outlets?.length ? (
+                        <div className="outlet-history-list">
+                          {person.outlets.map(outlet => (
+                            <details className="outlet-history-card" key={outlet.outlet_name}>
+                              <summary>
+                                <div>
+                                  <strong>{outlet.outlet_name}</strong>
+                                  <small>{count(outlet.visits)} kunjungan · Terakhir {outlet.latest_date || "—"}</small>
+                                </div>
+                                <span>Lihat catatan⌄</span>
+                              </summary>
+                              <div className="outlet-record-list">
+                                {outlet.records?.length ? outlet.records.map(record => (
+                                  <article className="outlet-record" key={record.id}>
+                                    <div className="outlet-record-meta">
+                                      <strong>{record.date || "Tanggal tidak tersedia"}</strong>
+                                      <span>{record.depo || "Depo —"}{record.outlet_type ? " · " + record.outlet_type : ""}</span>
+                                      <span>Target: {money(Number(record.target) || 0)}</span>
+                                    </div>
+                                    {record.outlet_code ? <div className="outlet-record-meta"><span>Kode outlet: {record.outlet_code}</span></div> : null}
+                                    <p>{record.notes?.trim() || "Tidak ada catatan untuk kunjungan ini."}</p>
+                                  </article>
+                                )) : <p className="chart-empty">Belum ada riwayat kunjungan untuk outlet ini.</p>}
+                              </div>
+                            </details>
+                          ))}
+                        </div>
+                      ) : <p className="chart-empty">Data catatan per outlet belum tersedia dari server.</p>}
+                    </section>
                   </div>
                 </details>
               ))}
