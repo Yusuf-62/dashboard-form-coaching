@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
 import DataManagement from "./components/DataManagement";
+import CoachingDashboard from "./components/CoachingDashboard";
 
 const DEPOTS = [
   "Depo Balikpapan",
@@ -600,7 +601,7 @@ export default function Home() {
         ) : activeTab === "data" ? (
           <DataManagement supabase={getSupabaseClient()!} depots={DEPOTS} onLogout={handleLogout} />
         ) : (
-          <section className="workspace-placeholder"><div className="placeholder-icon">▥</div><p className="section-overline">ANALYTICS</p><h2>Dashboard Coaching</h2><p>Dashboard KPI, tren, dan ringkasan akan dibangun setelah modul Data selesai.</p><button type="button" className="logout-button" onClick={handleLogout}>Keluar</button></section>
+          <CoachingDashboard supabase={getSupabaseClient()!} depots={DEPOTS} onLogout={handleLogout} />
         )}
 
         <footer className="footer">
