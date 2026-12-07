@@ -597,11 +597,10 @@ export default function Home() {
               </form>
             )}
           </section>
+        ) : activeTab === "data" ? (
+          <DataManagement supabase={getSupabaseClient()!} depots={DEPOTS} onLogout={handleLogout} />
         ) : (
-          {activeTab === "data" ? <DataManagement supabase={getSupabaseClient()!} depots={DEPOTS} onLogout={handleLogout} /> : (
-            <section className="workspace-placeholder"><div className="placeholder-icon">▥</div><p className="section-overline">ANALYTICS</p><h2>Dashboard Coaching</h2><p>Dashboard KPI, tren, dan ringkasan akan dibangun setelah modul Data selesai.</p><button type="button" className="logout-button" onClick={handleLogout}>Keluar</button></section>
-          )}
-
+          <section className="workspace-placeholder"><div className="placeholder-icon">▥</div><p className="section-overline">ANALYTICS</p><h2>Dashboard Coaching</h2><p>Dashboard KPI, tren, dan ringkasan akan dibangun setelah modul Data selesai.</p><button type="button" className="logout-button" onClick={handleLogout}>Keluar</button></section>
         )}
 
         <footer className="footer">
