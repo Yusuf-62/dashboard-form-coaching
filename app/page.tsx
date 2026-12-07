@@ -185,6 +185,7 @@ function OtherInput({
 }
 
 export default function Home() {
+  const [activeTab, setActiveTab] = useState<"form" | "data" | "dashboard">("form");
   const [form, setForm] = useState<FormState>(initialForm);
   const [indicators, setIndicators] = useState<Indicators>(emptyIndicators());
   const [submitting, setSubmitting] = useState(false);
@@ -305,7 +306,16 @@ export default function Home() {
         </div>
       </header>
 
+      <nav className="main-nav" aria-label="Navigasi utama">
+        {([{ id: "form", label: "Form", icon: "＋" }, { id: "data", label: "Data", icon: "▤" }, { id: "dashboard", label: "Dashboard", icon: "▥" }] as const).map((item) => (
+          <button key={item.id} type="button" className={"nav-item " + (activeTab === item.id ? "active" : "")} aria-current={activeTab === item.id ? "page" : undefined} onClick={() => setActiveTab(item.id)}>
+            <span aria-hidden="true">{item.icon}</span>{item.label}
+          </button>
+        ))}
+      </nav>
+
       <section className="page-content">
+        {activeTab === "form" ? (
         {status ? (
           <div className={"status " + status.type} role="status" aria-live="polite">
             <span className="status-icon">{status.type === "success" ? "✓" : status.type === "info" ? "i" : "!"}</span>
@@ -524,6 +534,16 @@ export default function Home() {
             {!supabaseReady ? <small className="submit-help">Tombol aktif setelah konfigurasi Supabase selesai.</small> : null}
           </div>
         </form>
+
+        </> ) : (
+          <section className="workspace-placeholder">
+            <div className="placeholder-icon">{activeTab === "data" ? "▤" : "▥"}</div>
+            <p className="section-overline">{activeTab === "data" ? "DATA COACHING" : "ANALYTICS"}</p>
+            <h2>{activeTab === "data" ? "Data Coaching" : "Dashboard Coaching"}</h2>
+            <p>{activeTab === "data" ? "Halaman pengelolaan data sedang disiapkan. Data hanya akan ditampilkan setelah akses admin diaktifkan." : "Ringkasan KPI, tren, dan analisis coaching akan ditampilkan setelah akses admin diaktifkan."}</p>
+            <div className="access-note"><strong>Akses dibatasi sementara</strong><span>Login admin belum diaktifkan. Data tidak ditampilkan ke publik untuk menjaga kerahasiaan informasi coaching.</span></div>
+          </section>
+        )}
 
         <footer className="footer">
           <span>COACHING MANAGEMENT</span>
