@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
 
 const DEPOTS = [
@@ -111,7 +111,7 @@ function getSupabaseClient(): SupabaseClient | null {
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return null;
   if (!supabaseClient) supabaseClient = createClient(url, key, {
-    auth: { persistSession: false, autoRefreshToken: false }
+    auth: { persistSession: true, autoRefreshToken: true }
   });
   return supabaseClient;
 }
@@ -190,10 +190,53 @@ export default function Home() {
   const [indicators, setIndicators] = useState<Indicators>(emptyIndicators());
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<{ type: "success" | "error" | "info"; message: string } | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [authReady, setAuthReady] = useState(false);
+  const [loginId, setLoginId] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
+  const [loginBusy, setLoginBusy] = useState(false);
+  const [loginError, setLoginError] = useState("");
 
   const supabaseReady = useMemo(() => Boolean(
     process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   ), []);
+
+  useEffect(() => {
+    const client = getSupabaseClient();
+    if (!client) { setAuthReady(true); return; }
+    let active = true;
+    client.auth.getSession().then(async ({ data }) => {
+      const allowed = data.session?.user.id === "610ff81f-7f23-4230-b9e1-834fd2162c35";
+      if (data.session && !allowed) await client.auth.signOut();
+      if (active) { setIsAdmin(allowed); setAuthReady(true); }
+    });
+    const { data: listener } = client.auth.onAuthStateChange((_event, session) => {
+      if (active) setIsAdmin(session?.user.id === "610ff81f-7f23-4230-b9e1-834fd2162c35");
+    });
+    return () => { active = false; listener.subscription.unsubscribe(); };
+  }, []);
+
+  async function handleLogin(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setLoginError("");
+    if (loginId.trim().toLowerCase() !== "admin") { setLoginError("ID atau password tidak valid."); return; }
+    const client = getSupabaseClient();
+    if (!client) { setLoginError("Koneksi database belum tersedia."); return; }
+    setLoginBusy(true);
+    try {
+      const { data, error } = await client.auth.signInWithPassword({ email: "admin@coaching.invalid", password: loginPassword });
+      if (error || data.user?.id !== "610ff81f-7f23-4230-b9e1-834fd2162c35") {
+        await client.auth.signOut(); setLoginError("ID atau password tidak valid."); return;
+      }
+      setIsAdmin(true); setLoginPassword("");
+    } catch { setLoginError("Login gagal. Periksa koneksi lalu coba kembali."); }
+    finally { setLoginBusy(false); }
+  }
+
+  async function handleLogout() {
+    const client = getSupabaseClient();
+    if (client) await client.auth.signOut();
+    setIsAdmin(false); setActiveTab("form");
+  }
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((current) => ({ ...current, [key]: value }));
@@ -536,13 +579,31 @@ export default function Home() {
           </div>
         </form>
 
-        </> ) : (
+        </> ) : !isAdmin ? (
+          <section className="workspace-placeholder login-panel">
+            <div className="placeholder-icon">🔐</div>
+            <p className="section-overline">ADMIN ACCESS</p>
+            <h2>Login Admin</h2>
+            <p>Masuk untuk membuka data dan dashboard coaching.</p>
+            {!authReady ? <p>Memeriksa sesi login...</p> : (
+              <form className="login-form" onSubmit={handleLogin}>
+                <label htmlFor="login-id">ID</label>
+                <input id="login-id" value={loginId} onChange={(event) => setLoginId(event.target.value)} autoComplete="username" placeholder="Masukkan ID" required />
+                <label htmlFor="login-password">Password</label>
+                <input id="login-password" type="password" value={loginPassword} onChange={(event) => setLoginPassword(event.target.value)} autoComplete="current-password" placeholder="Masukkan password" required />
+                {loginError ? <p className="login-error" role="alert">{loginError}</p> : null}
+                <button className="submit-button" type="submit" disabled={loginBusy || !authReady}>{loginBusy ? "Memeriksa..." : "Masuk"}</button>
+              </form>
+            )}
+          </section>
+        ) : (
           <section className="workspace-placeholder">
             <div className="placeholder-icon">{activeTab === "data" ? "▤" : "▥"}</div>
             <p className="section-overline">{activeTab === "data" ? "DATA COACHING" : "ANALYTICS"}</p>
             <h2>{activeTab === "data" ? "Data Coaching" : "Dashboard Coaching"}</h2>
             <p>{activeTab === "data" ? "Halaman pengelolaan data sedang disiapkan. Data hanya akan ditampilkan setelah akses admin diaktifkan." : "Ringkasan KPI, tren, dan analisis coaching akan ditampilkan setelah akses admin diaktifkan."}</p>
-            <div className="access-note"><strong>Akses dibatasi sementara</strong><span>Login admin belum diaktifkan. Data tidak ditampilkan ke publik untuk menjaga kerahasiaan informasi coaching.</span></div>
+            <div className="access-note"><strong>Akses admin aktif</strong><span>Autentikasi berhasil. Konten {activeTab === "data" ? "Data Coaching" : "Dashboard Coaching"} akan dilanjutkan pada tahap berikutnya.</span></div>
+            <button type="button" className="logout-button" onClick={handleLogout}>Keluar</button>
           </section>
         )}
 
