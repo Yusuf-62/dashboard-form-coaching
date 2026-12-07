@@ -316,6 +316,7 @@ export default function Home() {
 
       <section className="page-content">
         {activeTab === "form" ? (
+          <>
         {status ? (
           <div className={"status " + status.type} role="status" aria-live="polite">
             <span className="status-icon">{status.type === "success" ? "✓" : status.type === "info" ? "i" : "!"}</span>
