@@ -44,32 +44,7 @@ create policy "Allow public coaching submissions"
     and target >= 0
   );
 
--- Management access is restricted to authenticated accounts.
--- Disable public sign-ups and create admin accounts through Supabase Auth.
-drop policy if exists "Authenticated users can read coaching entries" on public.coaching_entries;
-create policy "Authenticated users can read coaching entries"
-  on public.coaching_entries
-  for select to authenticated
-  using (true);
-
-drop policy if exists "Authenticated users can insert coaching entries" on public.coaching_entries;
-create policy "Authenticated users can insert coaching entries"
-  on public.coaching_entries
-  for insert to authenticated
-  with check (true);
-
-drop policy if exists "Authenticated users can update coaching entries" on public.coaching_entries;
-create policy "Authenticated users can update coaching entries"
-  on public.coaching_entries
-  for update to authenticated
-  using (true)
-  with check (true);
-
-drop policy if exists "Authenticated users can delete coaching entries" on public.coaching_entries;
-create policy "Authenticated users can delete coaching entries"
-  on public.coaching_entries
-  for delete to authenticated
-  using (true);
+-- Admin read/write access will be added together with Supabase Auth.
 
 grant insert on public.coaching_entries to anon;
-grant select, insert, update, delete on public.coaching_entries to authenticated;
+revoke all on public.coaching_entries from authenticated;
