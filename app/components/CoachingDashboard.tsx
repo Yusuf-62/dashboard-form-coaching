@@ -17,10 +17,12 @@ const [data,setData]=useState<DashboardData|null>(null),[loading,setLoading]=use
 const [start,setStart]=useState(shift(29)),[end,setEnd]=useState(today()),[depo,setDepo]=useState(""),[type,setType]=useState("");
 const [refresh,setRefresh]=useState(0);
 useEffect(()=>{let alive=true;setLoading(true);setError("");
-supabase.rpc("get_coaching_dashboard",{p_start_date:start||null,p_end_date:end||null,p_depo:depo||null,p_coaching_type:type||null})
-.then(({data:result,error:e})=>{if(!alive)return;if(e){setError(e.message);setData(null)}else setData(result as DashboardData)})
-.catch(e=>{if(alive){setError(e instanceof Error?e.message:"Gagal mengambil ringkasan dashboard.");setData(null)}})
-.finally(()=>{if(alive)setLoading(false)});
+async function fetchDashboard(){try{
+const {data:result,error:e}=await supabase.rpc("get_coaching_dashboard",{p_start_date:start||null,p_end_date:end||null,p_depo:depo||null,p_coaching_type:type||null});
+if(!alive)return;if(e){setError(e.message);setData(null)}else setData(result as DashboardData);
+}catch(e){if(alive){setError(e instanceof Error?e.message:"Gagal mengambil ringkasan dashboard.");setData(null)}}
+finally{if(alive)setLoading(false)}}
+void fetchDashboard();
 return()=>{alive=false};
 },[supabase,start,end,depo,type,refresh]);
 const trend=useMemo(()=>data?.trend.slice(-14)||[],[data]);
