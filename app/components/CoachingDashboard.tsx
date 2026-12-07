@@ -17,6 +17,22 @@ type Person = {
   grade: "A" | "B" | "C";
   indicators: PersonIndicator[];
 };
+type OutletRecord = {
+  id: string;
+  date: string;
+  depo: string;
+  outlet_code: string | null;
+  outlet_type: string | null;
+  target: number;
+  start_selling: string;
+  notes: string | null;
+};
+type OutletHistory = {
+  outlet_name: string;
+  visits: number;
+  latest_date: string;
+  records: OutletRecord[];
+};
 type DashboardData = { total_people: number; total_records: number; people: Person[] };
 
 const TYPES = ["BH", "SAC", "Salesman"];
